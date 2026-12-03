@@ -17,10 +17,11 @@ export default defineConfig({
     allowedHosts: ['hpc.psy.ntu.edu.tw'],
     host: "0.0.0.0",
     port: 3000,
+    // The course API only accepts https.
     proxy: {
-      '/terms': 'http://hpc.psy.ntu.edu.tw:5000',
-      '/query': 'http://hpc.psy.ntu.edu.tw:5000',
-      '/help': 'http://hpc.psy.ntu.edu.tw:5000',
+      '/terms': { target: 'https://hpc.psy.ntu.edu.tw:5000', changeOrigin: true },
+      '/query': { target: 'https://hpc.psy.ntu.edu.tw:5000', changeOrigin: true },
+      '/help': { target: 'https://hpc.psy.ntu.edu.tw:5000', changeOrigin: true },
     }
   }
 })
